@@ -6,3 +6,17 @@ on:
       - main
     paths:
       - 'hello.sh'
+
+jobs:
+  bash-check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Check Bash syntax
+        run: bash -n hello.sh
+
+      - name: Run Bash script
+        run: bash hello.sh
