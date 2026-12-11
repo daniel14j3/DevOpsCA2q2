@@ -1,0 +1,404 @@
+    1  mkdir -p devops/week1
+    2  cd devops/week1
+    3  pwd
+    4  nano hellow.py
+    5  python3 hellow.py
+    6  git init
+    7  git config --global user.name Daniel git config --global user.email daniel14j3@gmail.com
+    8  git add hellow.py
+    9  git commit -m "Add hello devops week1"
+   10  git config --global user.name "daniel14j3-hue"
+   11  git config --global user.name daniel14j3-hue
+   12  git config --global user.email daniel14j3@gmail.com
+   13  git commit -m "Add hello devops week1"
+   14  git commit -m hello devops week1
+   15  git commit -m "hello devops week1"
+   16  git remote add origin https://github.com/gycvqyz2x5-web/devopsWeek1.git
+   17  git remote -v
+   18  git branch -M main
+   19  git push -u origin main
+   20  nano hellow.py
+   21  python3 hellow.py
+   22  git add hellow.py
+   23  git commit -m Update hello message
+   24  git commit -m "Update hello message"
+   25  git push
+   26  cd ~/devops
+   27  ls
+   28  mkdir week2
+   29  cd week2
+   30  git clone https://github.com/gycvqyz2x5-web/devopsWeek1.git
+   31  cd devopsWeek1
+   32  ls
+   33  git log --oneline
+   34  git tag
+   35  ls
+   36  git add hellow.py
+   37  git commit -m "Create version 3"
+   38  git tag ver3
+   39  git push
+   40  git push --tags
+   41  git tag
+   42  git fetch --tags
+   43  git switch -c tag-test ver1
+   44  git branch
+   45  git tag
+   46  git log --oneline
+   47  git tag ver1 abea263
+   48  git tag ver2 93f9ad7
+   49  git tag
+   50  nano hellow.py
+   51  python3 hellow.py
+   52  git add hellow.py
+   53  git commit -m "Create version 3"
+   54  git tag -d ver3
+   55  git tag ver3
+   56  git tag
+   57  git push
+   58  git push --tags
+   59  git push origin --delete ver3
+   60  git push origin ver3
+   61  git switch -c tag-test ver1
+   62  git branch
+   63  cat hellow.py
+   64  nano hellow.py
+   65  python3 hellow.py
+   66  git add hellow.py
+   67  git commit -m "Update tag-test branch"
+   68  git push -u origin tag-test
+   69  git status
+   70  cd devopsWeek1
+   71  ls
+   72  cd devops
+   73  ls
+   74  cd week1
+   75  ls
+   76  git status
+   77  git checkout main
+   78  git pull origin main
+   79  git checkout -b CR101
+   80  echo 'print("This is cr101")' > cr101.py
+   81  git add cr101.py
+   82  git commit -m "Add CR101"
+   83  git push -u origin CR101
+   84  git checkout main
+   85  git checkout -b CR102
+   86  echo 'print("This is cr102")' > cr102.py
+   87  git add cr102.py
+   88  git commit -m "Add CR102"
+   89  git push -u origin CR102
+   90  git checkout main
+   91  git pull origin main
+   92  git merge CR101
+   93  git push origin main
+   94  git pull origin main --no-rebase
+   95  git add hellow.py
+   96  git commit -m "Update hellow file"
+   97  git pull origin main --no-rebase
+   98  git push origin main
+   99  git checkout main
+  100  git pull origin main
+  101  git merge CR102
+  102  git push origin main
+  103  git push origin --delete CR102
+  104  cat ~/.ssh/id_ed25519.pub
+  105  ssh-keygen -t ed25519 -C gycvqyz2x5@privaterelay.appleid.com
+  106  cat ~/.ssh/id_ed25519.pub
+  107  ls ~/.ssh
+  108  ssh -T git@github.com
+  109  ssh-keyscan github.com >> ~/.ssh/known_hosts
+  110  ssh -T git@github.com
+  111  cat ~/.ssh/id_ed25519.pub
+  112  ssh -vT git@github.com
+  113  git clone git@github.com:pearse1104/C23300041.git
+  114  cd C23300041
+  115  echo "Test file pushed by Daniel Ilesanmi" > test.txt
+  116  git add test.txt
+  117  git commit -m "Add test file"
+  118  git branch --show-current
+  119  git push origin main
+  120  cd ~
+  121  cd devops
+  122  ls
+  123  cd ~
+  124  mkdir -p devopsProj1-work
+  125  cd devopsProj1-work
+  126  git clone git@github.com:gycvqyz2x5-web/devopsProj1.git
+  127  cd devopsProj1
+  128  git status
+  129  ls -a
+  130  for i in {1..10}; do   if [ "$i" -lt 10 ]; then     next=$((i+1));     printf '#!/bin/bash\necho "%s"\nbash count%s.sh\n' "$i" "$next" > "count${i}.sh";   else     printf '#!/bin/bash\necho "10"\n' > count10.sh;   fi; done
+  131  bash count1.sh
+  132  git add count*.sh
+  133  git commit -m "Add count scripts"
+  134  git push origin main
+  135  cd ~/devopsProj1-work/devopsProj1
+  136  bash count1.sh
+  137  cd ~/devopsProj1-work/devopsProj1
+  138  echo '#!/bin/bash
+  139  echo "TEN"' > count10.sh
+  140  bash count10.sh
+  141  git add count10.sh
+  142  git commit -m "Fix count10 output fixes #12"
+  143  git push origin main
+  144  cd ~/devopsProj1-work/devopsProj1
+  145  git checkout main
+  146  git pull origin main
+  147  git checkout -b ONE-V1
+  148  echo '#!/bin/bash
+  149  echo "ONE(1)"
+  150  bash count2.sh' > count1.sh
+  151  git add count1.sh
+  152  git commit -m "Change count1 output to ONE(1)"
+  153  git push -u origin ONE-V1
+  154  git checkout main
+  155  git pull origin main
+  156  git checkout -b ONE-V2
+  157  echo '#!/bin/bash
+  158  echo "1(ONE)"
+  159  bash count2.sh' > count1.sh
+  160  git add count1.sh
+  161  git commit -m "Change count1 output to 1(ONE)"
+  162  git push -u origin ONE-V2
+  163  cd ~
+  164  mkdir -p mergeTest
+  165  cd mergeTest
+  166  git clone git@github.com:gycvqyz2x5-web/devopsProj1.git
+  167  cd devopsProj1
+  168  git checkout main
+  169  git pull origin main
+  170  git merge origin/ONE-V1
+  171  git push origin main
+  172  git merge origin/ONE-V2
+  173  nano count1.sh
+  174  git add count1.sh
+  175  git commit -m "Resolve count1 merge conflict keeping ONE(1)"
+  176  git push origin main
+  177  bash count1.sh
+  178  cd ~/devopsProj1-work/devopsProj1
+  179  git checkout main
+  180  git pull origin main
+  181  git checkout -b TWO-V1
+  182  count2.sh
+  183  nano count2.sh
+  184  git add count2.sh
+  185  git commit -m "Change count2 output to TWO(2)"
+  186  git push -u origin TWO-V1
+  187  cd ~/devopsProj1-work/devopsProj1
+  188  git checkout main
+  189  git pull origin main
+  190  git checkout -b TWO-V2
+  191  nano count2.sh
+  192  git add count2.sh
+  193  git commit -m "Change count2 output to 2(TWO)"
+  194  git push -u origin TWO-V2
+  195  cd ~/mergeTest/devopsProj1
+  196  git status
+  197  git fetch origin
+  198  git branch -r
+  199  git checkout main
+  200  git pull origin main
+  201  git merge origin/TWO-V2
+  202  nano count2.sh
+  203  git add count2.sh
+  204  git commit -m "Resolve count2 merge conflict keeping 2(TWO)"
+  205  git push origin main
+  206  bash count1.sh
+  207  cat count1.sh
+  208  cat count2.sh
+  209  git status
+  210  cd ~/devopsProj1-work/devopsProj1
+  211  git status
+  212  git branch
+  213  cd ~
+  214  mkdir -p v1-2 v2-2
+  215  cd ~/v1-2
+  216  git clone -b main https://github.com/gycvqyz2x5-web/devopsProj1.git
+  217  cd devopsProj1
+  218  git switch -c TWO-V1
+  219  git branch
+  220  ls
+  221  cd ~/v1-2/devopsProj1
+  222  nano count2.sh
+  223  git add count2.sh
+  224  git commit -m "Update count2.sh to TWO(2)"
+  225  git push origin TWO-V1
+  226  gh auth login
+  227  git add count2.sh
+  228  git commit -m "Update count2.sh to TWO(2)"
+  229  git push origin TWO-V1
+  230  # Go back to home and create v2-2
+  231  cd ~
+  232  mkdir -p v2-2
+  233  cd ~/v2-2
+  234  # Clone main and switch to branch TWO-V2
+  235  git clone -b main https://github.com/gycvqyz2x5-web/devopsProj1.git
+  236  cd devopsProj1
+  237  git switch -c TWO-V2
+  238  # Open count2.sh in nano
+  239  nano count2.sh
+  240  git add count2.sh
+  241  git commit -m "Update count2.sh to 2(TWO)"
+  242  git push origin TWO-V2
+  243  cd ~
+  244  git clone https://github.com/pearse1104/C23300041.git
+  245  cd C23300041
+  246  # Create the hello.txt file
+  247  echo "Hello World" > hello.txt
+  248  # Commit and push
+  249  git add hello.txt
+  250  git commit -m "Add hello.txt"
+  251  git push origin main
+  252  git clone https://github.com/pearse1104/CA1-CLOUD.git
+  253  cd CA1-CLOUD
+  254  bash user.sh
+  255  ls
+  256  cat myID.txt
+  257  git init
+  258  git add user.sh myID.txt
+  259  git commit -m "Initial upload"
+  260  git branch -M main
+  261  git remote add origin https://github.com/gycvqyz2x5-web/devopsCA1cloud.git
+  262  git push -u origin main
+  263  cd ~/CA1-CLOUD
+  264  git remote -v
+  265  git init
+  266  git add user.sh myID.txt
+  267  git commit -m "Initial upload"
+  268  git branch -M main
+  269  git remote add origin https://github.com/gycvqyz2x5-web/devopsCA1cloud.git
+  270  git push -u origin main
+  271  ls
+  272  git remote -v
+  273  git remote set-url origin https://github.com/gycvqyz2x5-web/devopsCA1cloud.git
+  274  git add user.sh myID.txt
+  275  git commit -m "Upload assessment files"
+  276  git push -u origin main
+  277  cd ~
+  278  git clone https://github.com/pearse1104/C23300041.git
+  279  cd ~/C23300041
+  280  ls
+  281  cp ~/CA1-CLOUD/user.sh .
+  282  bash user.sh
+  283  ls
+  284  cat myID.txt
+  285  git status
+  286  git add user.sh myID.txt
+  287  git commit -m "Add user files"
+  288  git push
+  289  git checkout -b myCloudBranch
+  290  ls
+  291  tar xvf doc.tar
+  292  cd docker-bash
+  293  ls
+  294  docker build -t bash .
+  295  docker run -t bash
+  296  cd ~/docker-your-bash
+  297  ls
+  298  nano dockerfile
+  299  docker build -t ur-bash .
+  300  docker run -t ur-bash
+  301  ls -la
+  302  find ~ -name "urhello.sh"
+  303  nano dockerfile
+  304  docker build -t ur-bash .
+  305  docker run -t ur-bash
+  306  cd ~/docker-py2test
+  307  ls
+  308  docker build -t py2test .
+  309  docker run py2test
+  310  cd ~/docker-py3test
+  311  ls
+  312  nano dockerfile
+  313  docker build -t py3test .
+  314  docker run py3test
+  315  docker run -it --name ubuntu-lab ubuntu bash
+  316  docker run -it --name fedora-lab fedora bash
+  317  docker run -it --name debian-lab debian bash
+  318  docker ps -a
+  319  docker start ubuntu-lab
+  320  docker exec -it ubuntu-lab bash
+  321  git clone https://github.com/pearse1104/DevOpsCA2q1.git
+  322  cd DevOpsCA2q1
+  323  ls
+  324  mkdir -p .github/workflows
+  325  mv cicd.yml .github/workflows/cicd.yml
+  326  nano .github/workflows/cicd.yml
+  327  git add .
+  328  git commit -m "Fix CI CD workflow"
+  329  git push origin main
+  330  git remote -v
+  331  git remote set-url origin https://github.com/daniel14j3/DevOpsCA2q1.git
+  332  git remote -v
+  333  git push -u origin main
+  334  nano index.html
+  335  git add index.html
+  336  git commit -m "Update index.html to trigger CI CD"
+  337  git push origin main
+  338  whoami > Me.txt
+  339  cat Me.txt
+  340  history > History.txt
+  341  cat History.txt
+  342  git add Me.txt History.txt
+  343  git commit -m "Add Me and History files"
+  344  git push origin main
+  345  whoami > Me.txt
+  346  history > History.txt
+  347  ls
+  348  git add Me.txt History.txt
+  349  git commit -m "Add Me and History files"
+  350  git push origin main
+  351  git clone https://github.com/pearse1104/DevOpsCA2q2.git
+  352  cd DevOpsCA2q2
+  353  ls
+  354  mkdir -p .github/workflows
+  355  mv bash-ci.yml .github/workflows/bash-ci.yml
+  356  nano bash-ci.yml
+  357  nano hello.sh
+  358  bash -n hello.sh
+  359  git status
+  360  mkdir -p .github/workflows
+  361  mv bash-ci.yml .github/workflows/bash-ci.yml
+  362  ls .github/workflows
+  363  git status
+  364  git add .
+  365  git commit -m "Add Bash CI workflow"
+  366  git push origin main
+  367  git remote set-url origin https://github.com/daniel14j3/DevOpsCA2q2.git
+  368  git remote -v
+  369  git push -u origin main
+  370  nano index.html
+  371  git add index.html
+  372  git commit -m "Test HTML change"
+  373  git push origin main
+  374  nano hello.sh
+  375  git add hello.sh
+  376  git commit -m "Test hello.sh CI trigger"
+  377  git push origin main
+  378  nano .github/workflows/bash-ci.yml
+  379  git add .
+  380  git commit -m "Fix missing Bash CI job"
+  381  git push origin main
+  382  git status
+  383  git log -1 --oneline
+  384  git remote -v
+  385  cat .github/workflows/bash-ci.yml
+  386  echo "# Trigger CI again" >> hello.sh
+  387  git add hello.sh
+  388  git commit -m "Trigger Bash CI"
+  389  git push origin main
+  390  git checkout -b BASH-CI
+  391  git push -u origin BASH-CI
+  392  nano .github/workflows/bash-ci.yml
+  393  git add .
+  394  git commit -m "Configure CI for BASH-CI branch"
+  395  git push origin BASH-CI
+  396  git branch
+  397  nano hello.sh
+  398  git add hello.sh
+  399  git commit -m "Test CI on BASH-CI branch"
+  400  git push origin BASH-CI
+  401  git checkout main
+  402  git pull origin main
+  403  whoami > Me.txt
+  404  history > History.txt
